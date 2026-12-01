@@ -1,5 +1,20 @@
 [
   {
+    "version": "8.4.3",
+    "date": "2026-11-30T14:25:35.044858776Z",
+    "sha256": "1pi6ki02c0l09ggyn5gfmkylkf5hnr9pb4lgm6rdq3k5ap7xx5v6"
+  },
+  {
+    "version": "8.4.2",
+    "date": "2026-11-30T01:28:01.694539295Z",
+    "sha256": "1v87r5i6vxl5gz30ykm43aj2nc826k4la29dshjmpcgz8c98awbc"
+  },
+  {
+    "version": "8.4.1",
+    "date": "2026-11-29T19:13:34.610271164Z",
+    "sha256": "14zqc6kjs2s15616kklh9djn7w2zd10l66gi4ln2khxd2kz2vin1"
+  },
+  {
     "version": "8.4.0",
     "date": "2026-11-27T10:58:42.296059122Z",
     "sha256": "0b91bqc7g35s49kjwmc4v49s4hbwp680da69rnvp2bxn2ak5n626"
