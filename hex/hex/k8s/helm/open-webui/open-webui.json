@@ -1,47 +1,52 @@
 [
   {
+    "version": "19.0.0",
+    "date": "2026-12-09T07:02:07.497040699Z",
+    "sha256": "0zr9rdc84a0grzisyfmz8gvy5yvmxldyw91dnj4cs8pgp4nygl9p"
+  },
+  {
     "version": "18.5.0",
-    "date": "2026-12-08T03:23:36.831214026Z",
+    "date": "2026-12-09T07:02:06.769194646Z",
     "sha256": "0c2lpfvwa7kc73mdbnlnshhm28qgwsaa53lznvfbd4629gcmlxad"
   },
   {
     "version": "18.4.0",
-    "date": "2026-12-08T03:23:36.222750176Z",
+    "date": "2026-12-09T07:02:06.185047857Z",
     "sha256": "0b69q4zsmmv6bkx488zi2qj8rpk3canc929rlgidx7zrydccxpc3"
   },
   {
     "version": "18.3.0",
-    "date": "2026-12-08T03:23:35.831910848Z",
+    "date": "2026-12-09T07:02:05.802462882Z",
     "sha256": "0h31w99ynd0ir49lg6sxc8xsl61y1qd2alm49krz6cz9lwncd1vk"
   },
   {
     "version": "18.2.0",
-    "date": "2026-12-08T03:23:35.823285971Z",
+    "date": "2026-12-09T07:02:05.796260172Z",
     "sha256": "03rl17d9yk1h0p7w9fsayyr3iky459wnmdy1x507980y9nz7f53d"
   },
   {
     "version": "18.1.0",
-    "date": "2026-12-08T03:23:35.816872765Z",
+    "date": "2026-12-09T07:02:05.788552618Z",
     "sha256": "0py9sp77i8sqrpvxf9l446yyaf0k9608h2bmqx6lvs8rb34la70n"
   },
   {
     "version": "18.0.0",
-    "date": "2026-12-08T03:23:35.037086699Z",
+    "date": "2026-12-09T07:02:05.046157719Z",
     "sha256": "15mq02y494vgqghcz345kglfwwcpsvlwx3mnabg2yjigw6hmjvm9"
   },
   {
     "version": "17.5.0",
-    "date": "2026-12-08T03:23:34.616635874Z",
+    "date": "2026-12-09T07:02:04.655813172Z",
     "sha256": "1897vi4lmwn1i4l4rxgk9papfam3c4anx4a1088ggzdms0mjlsck"
   },
   {
     "version": "17.4.0",
-    "date": "2026-12-08T03:23:34.39808548Z",
+    "date": "2026-12-09T07:02:04.452512719Z",
     "sha256": "1c9k6vzrnzyyzx3ba5fqgmdvrg72fcif5m84jld5qp05yrzlci6n"
   },
   {
     "version": "17.3.0",
-    "date": "2026-12-08T03:23:34.382021804Z",
+    "date": "2026-12-09T07:02:04.43829928Z",
     "sha256": "1ic4q9iywsxy6s8nkxf368lkbhpzcqh953dfk62is9hw26v3s7fv"
   },
   {
