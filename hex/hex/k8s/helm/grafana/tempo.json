@@ -1,5 +1,10 @@
 [
   {
+    "version": "4.5.2",
+    "date": "2026-12-10T15:32:05Z",
+    "sha256": "0fn92snlg6n50y5xiqsl6wfi3ixln0893vznbkiif9lkrg7z0hxm"
+  },
+  {
     "version": "4.5.1",
     "date": "2026-12-09T21:51:25Z",
     "sha256": "0hspzbm7mwf9829yqc88slnyr96q4dh15whfadh2c3wyryjbhjhq"
