@@ -1,7 +1,7 @@
 # [Traefik](https://github.com/traefik/traefik-helm-chart) is a modern HTTP reverse proxy and load balancer made to deploy microservices with ease.
 { hex, pkgs, ... }:
 let
-  inherit (hex) toYAML toYAMLDoc ifNotEmptyList;
+  inherit (hex) attrIf ifNotEmptyAttr ifNotEmptyList ifNotNull recursiveUpdate toYAML toYAMLDoc;
 
   traefik = rec {
     defaults = {
@@ -25,7 +25,10 @@ let
       , logLevel ? "INFO"
       , valuesAttrs ? null
         # other options
+      , kind ? "Deployment"
       , replicas ? 3
+      , externalTrafficPolicy ? null
+      , externalIPs ? [ ]
       , exposeTraefik ? false
       , portTraefik ? 9000
       , exposeHttp ? true
@@ -41,25 +44,22 @@ let
       }:
       let
         pre27 = (builtins.compareVersions version "27.0.0") == -1;
+        pre36 = (builtins.compareVersions version "36.0.0") == -1;
         proto = {
           tcp = "TCP";
         };
-        internalAnnotations =
-          if internal then {
-            service = {
-              annotations = {
-                "cloud.google.com/load-balancer-type" = "Internal";
-                "service.beta.kubernetes.io/aws-load-balancer-internal" = "true";
-                "service.beta.kubernetes.io/aws-load-balancer-scheme" = "internal";
-              } // hex.annotations;
-            };
+        serviceSpec = {
+          ${ifNotNull externalTrafficPolicy "externalTrafficPolicy"} = externalTrafficPolicy;
+          ${ifNotEmptyList externalIPs "externalIPs"} = externalIPs;
+        };
+        serviceAnnotations =
+          (if internal then {
+            "cloud.google.com/load-balancer-type" = "Internal";
+            "service.beta.kubernetes.io/aws-load-balancer-internal" = "true";
+            "service.beta.kubernetes.io/aws-load-balancer-scheme" = "internal";
           } else {
-            service = {
-              annotations = {
-                "service.beta.kubernetes.io/aws-load-balancer-scheme" = "internet-facing";
-              } // hex.annotations;
-            };
-          };
+            "service.beta.kubernetes.io/aws-load-balancer-scheme" = "internet-facing";
+          }) // hex.annotations;
         values = {
           additionalArguments = [
             "--log.level=${logLevel}"
@@ -78,9 +78,9 @@ let
             "--providers.kubernetesingress.allowexternalnameservices=true"
           ] else [ ]) ++ additionalArguments;
           deployment = {
-            inherit replicas;
+            inherit kind replicas;
           };
-          globalArguments = [ ];
+          ${attrIf pre36 "globalArguments"} = [ ];
           ports = {
             traefik = {
               exposedPort = portTraefik;
@@ -98,7 +98,6 @@ let
               protocol = proto.tcp;
             } // (if pre27 then { expose = exposeHttps; } else { expose.default = exposeHttps; });
             metrics = {
-              expose = exposeMetrics;
               exposedPort = portMetrics;
               port = 9100;
               protocol = proto.tcp;
@@ -111,6 +110,10 @@ let
               ingressClass = name;
             };
           };
+          service = {
+            annotations = serviceAnnotations;
+            ${ifNotEmptyAttr serviceSpec "spec"} = serviceSpec;
+          };
           tlsOptions = {
             default = {
               minVersion = "VersionTLS12";
@@ -120,10 +123,10 @@ let
               minVersion = "VersionTLS13";
             };
           };
-        } // internalAnnotations;
+        };
         values_file = pkgs.writeTextFile {
           name = "traefik-values.yaml";
-          text = toYAML (values // extraValues);
+          text = toYAML (recursiveUpdate values extraValues);
         };
       in
       hex.k8s.helm.build {

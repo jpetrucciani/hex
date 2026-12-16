@@ -1,0 +1,68 @@
+{ yq_assert }:
+[
+  {
+    name = "traefik-latest";
+    suites = [ "charts" ];
+    spec = "hex.k8s.traefik.version.latest {}";
+    check = ''
+      ${yq_assert ''select(.kind == "Deployment") | .metadata.name == "traefik" and .metadata.namespace == "traefik" and .spec.replicas == 3'' "Traefik latest did not render its expected Deployment"}
+      ${yq_assert ''select(.kind == "Service") | .metadata.name == "traefik" and .metadata.annotations."service.beta.kubernetes.io/aws-load-balancer-scheme" == "internet-facing" and .metadata.annotations.source == "hex"'' "Traefik latest did not render its expected Service annotations"}
+    '';
+  }
+  {
+    name = "traefik-latest-extra-values";
+    suites = [ "charts" ];
+    spec = ''
+      hex.k8s.traefik.version.latest {
+        internal = true;
+        extraValues.service.spec.externalTrafficPolicy = "Local";
+      }
+    '';
+    check = ''
+      ${yq_assert ''select(.kind == "Service") | .metadata.name == "traefik-internal" and .spec.externalTrafficPolicy == "Local"'' "Traefik extraValues.service.spec.externalTrafficPolicy was not applied"}
+      ${yq_assert ''select(.kind == "Service") | .metadata.annotations."cloud.google.com/load-balancer-type" == "Internal" and .metadata.annotations."service.beta.kubernetes.io/aws-load-balancer-internal" == "true" and .metadata.annotations."service.beta.kubernetes.io/aws-load-balancer-scheme" == "internal" and .metadata.annotations.source == "hex"'' "Traefik internal service.annotations did not survive extraValues merge"}
+    '';
+  }
+  {
+    name = "traefik-latest-options";
+    suites = [ "charts" ];
+    spec = ''
+      hex.k8s.traefik.version.latest {
+        kind = "DaemonSet";
+        externalTrafficPolicy = "Local";
+        externalIPs = [ "192.0.2.10" ];
+      }
+    '';
+    check = ''
+      ${yq_assert ''select(.kind == "DaemonSet") | .metadata.name == "traefik" and .metadata.namespace == "traefik"'' "Traefik kind = DaemonSet did not render a DaemonSet"}
+      ${yq_assert ''select(.kind == "Service") | .spec.externalTrafficPolicy == "Local" and .spec.externalIPs[0] == "192.0.2.10"'' "Traefik service spec parameters were not applied"}
+    '';
+  }
+  {
+    name = "traefik-v26-1-0";
+    suites = [ "charts" ];
+    spec = "hex.k8s.traefik.version.v26-1-0 {}";
+    check = ''
+      ${yq_assert ''select(.kind == "Deployment") | .metadata.name == "traefik" and .spec.replicas == 3'' "Traefik v26.1.0 did not render its expected Deployment"}
+      ${yq_assert ''select(.kind == "Service") | .metadata.name == "traefik" and .metadata.annotations.source == "hex"'' "Traefik v26.1.0 did not render its expected Service"}
+    '';
+  }
+  {
+    name = "traefik-v33-0-0";
+    suites = [ "charts" ];
+    spec = "hex.k8s.traefik.version.v33-0-0 {}";
+    check = ''
+      ${yq_assert ''select(.kind == "Deployment") | .metadata.name == "traefik" and .spec.replicas == 3'' "Traefik v33.0.0 did not render its expected Deployment"}
+      ${yq_assert ''select(.kind == "Service") | .metadata.name == "traefik" and .metadata.annotations.source == "hex"'' "Traefik v33.0.0 did not render its expected Service"}
+    '';
+  }
+  {
+    name = "traefik-v41-6-0";
+    suites = [ "charts" ];
+    spec = "hex.k8s.traefik.version.v41-6-0 {}";
+    check = ''
+      ${yq_assert ''select(.kind == "Deployment") | .metadata.name == "traefik" and .spec.replicas == 3'' "Traefik v41.6.0 did not render its expected Deployment"}
+      ${yq_assert ''select(.kind == "Service") | .metadata.name == "traefik" and .metadata.annotations.source == "hex"'' "Traefik v41.6.0 did not render its expected Service"}
+    '';
+  }
+]
