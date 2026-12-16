@@ -70,6 +70,7 @@ let
         };
       envoyGatewayTests = import ./tests/envoy-gateway.nix { inherit deps pkgs yq_assert; };
       opencostTests = import ./tests/opencost.nix { inherit yq_assert; };
+      traefikTests = import ./tests/traefik.nix { inherit yq_assert; };
       cliValidationTests = import ./tests/cli-validation.nix { inherit hex pkgs; };
       workloadTests = import ./tests/workloads.nix { inherit yq_assert; };
       testSuites = testCase:
@@ -587,7 +588,7 @@ let
       ];
       tests = map
         (testCase: testCase // { suites = testSuites testCase; })
-        (cliValidationTests ++ envoyGatewayTests ++ opencostTests ++ workloadTests ++ baseTests);
+        (cliValidationTests ++ envoyGatewayTests ++ opencostTests ++ traefikTests ++ workloadTests ++ baseTests);
       test_case = x:
         let
           log = text: ''echo "${text}"'';
