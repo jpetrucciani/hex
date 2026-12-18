@@ -245,6 +245,7 @@ let
         , extraService ? { }  # type: attrset; extra fields merged into primary service entry
         , extraServices ? [ ]  # type: list; additional service entries appended to services
         , internal ? true  # type: bool; switch ingress class between internal and external traefik
+        , classField ? "annotation"  # type: string; where to emit the ingress class: "annotation" (default, works on every Traefik), "spec" (sets spec.ingressClassName; requires chart >= 40.0.0 / Traefik v3.7.0+ CRDs, otherwise Kubernetes prunes the unknown field and Traefik drops the route), or "both" (migration)
         , secretName ? ""  # type: string; TLS secret name, empty string disables TLS
         , labels ? [ ]  # type: list; metadata labels list inserted when non-empty
         , middlewares ? [ ]  # type: list; middleware refs attached to the route
@@ -256,6 +257,10 @@ let
         , apiVersion ? if pre23 then "traefik.containo.us/v1alpha1" else "traefik.io/v1alpha1"  # type: string; override Traefik CRD apiVersion
         }:
         let
+          validClassFields = [ "annotation" "spec" "both" ];
+          ingressClass = if internal then "traefik-internal" else "traefik";
+          useAnnotation = classField == "annotation" || classField == "both";
+          useSpecClass = classField == "spec" || classField == "both";
           secure = (builtins.stringLength secretName) > 0;
           entrypoint = if secure then "websecure" else "web";
           tlsOptions =
@@ -266,6 +271,8 @@ let
             } else { };
           # route = {kind ? "Rule", match ? "Host(`${host}`)", host ? ""}: {};
         in
+        assert pkgs.lib.assertMsg (builtins.elem classField validClassFields)
+          "traefik.ingress_route: classField must be one of \"annotation\", \"spec\", or \"both\"";
         {
           inherit apiVersion;
           kind = "IngressRoute";
@@ -273,11 +280,12 @@ let
             inherit name;
             namespace = ingressRouteNamespace;
             annotations = {
-              "kubernetes.io/ingress.class" = if internal then "traefik-internal" else "traefik";
+              ${attrIf useAnnotation "kubernetes.io/ingress.class"} = ingressClass;
             } // hex.annotations;
             ${ifNotEmptyList labels "labels"} = labels;
           };
           spec = {
+            ${attrIf useSpecClass "ingressClassName"} = ingressClass;
             entryPoints = [ entrypoint ];
             routes = [
               ({
