@@ -1,5 +1,15 @@
 [
   {
+    "version": "96.7.0",
+    "date": "2026-12-17T22:47:39.625792375Z",
+    "sha256": "0f1x79cvgdbfqik4x7ry8yvb1hhxb5qdpsn1l325byzjazyzczy5"
+  },
+  {
+    "version": "96.6.0",
+    "date": "2026-12-17T16:36:44.953542081Z",
+    "sha256": "18vc3f45dyacrl37jl6nhnjrj5x00bs56m0gm91cn2adqa6mb875"
+  },
+  {
     "version": "96.5.0",
     "date": "2026-12-17T02:41:42.056471168Z",
     "sha256": "1pfzdk47a8nivx2pxsd9aqz05zcc0r6k2kqcipay8q9jbidqc5hq"
