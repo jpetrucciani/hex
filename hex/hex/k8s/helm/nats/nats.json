@@ -1,5 +1,35 @@
 [
   {
+    "version": "2.14.11",
+    "date": "2026-12-21T20:16:42.797789645Z",
+    "sha256": "0dbr7fdwp1czz026ng0h49yx2yldsb1bakk2ql7m2g356vbq7d73"
+  },
+  {
+    "version": "2.14.10",
+    "date": "2026-12-21T19:29:38.745593576Z",
+    "sha256": "1wm5b20agg42hrv437cb2cvli1s07xcy0n9pl7f35l2y7n574zzb"
+  },
+  {
+    "version": "2.14.9",
+    "date": "2026-12-21T19:28:46.224227215Z",
+    "sha256": "0i08qq4m47w8zr8j3r7hw15y8vrabw551lyv37s9gplpw2q7zk0q"
+  },
+  {
+    "version": "2.14.8",
+    "date": "2026-12-21T19:28:05.515064742Z",
+    "sha256": "0jxfrmnx07hhi7vqlq8sr4q1ciz8axi5zywsqlgrrjm764l00d90"
+  },
+  {
+    "version": "2.14.7",
+    "date": "2026-12-21T19:27:16.018765647Z",
+    "sha256": "00nq1jgid7mma616injk5cyz1k6f390h8kw870qfyy1p3bvzyvqr"
+  },
+  {
+    "version": "2.15.4",
+    "date": "2026-12-21T16:11:21.399550503Z",
+    "sha256": "1nw5n8abqi57rmy3xz69p9cgy3fw20lvks5gwkq603w1lv2998yy"
+  },
+  {
     "version": "2.15.3",
     "date": "2026-11-19T03:36:49.561532406Z",
     "sha256": "0rxacx5gb1ic2gp1ycy68qm05h069i1hdsgs239grmw2lnbjlp5b"
