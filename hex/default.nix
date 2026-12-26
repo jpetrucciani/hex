@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, schemaRoot ? null, ... }:
 let
   inherit (pkgs.lib) getExe' getExe;
   pog = if isFunctor pkgs.pog then pkgs.pog else pkgs.pog.pog;
@@ -12,7 +12,11 @@ let
   kubernetesValidation = rec {
     defaultVersion = "1.35.0";
     schemaRevision = "05eeed51991935dd1f47cd3b3682de4e8af233f3";
-    schemaLocation = "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/${schemaRevision}/{{.NormalizedKubernetesVersion}}-standalone{{.StrictSuffix}}/{{.ResourceKind}}{{.KindSuffix}}.json";
+    schemaBase =
+      if schemaRoot == null then
+        "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/${schemaRevision}"
+      else schemaRoot;
+    schemaLocation = "${schemaBase}/{{.NormalizedKubernetesVersion}}-standalone{{.StrictSuffix}}/{{.ResourceKind}}{{.KindSuffix}}.json";
   };
   hexcast =
     let

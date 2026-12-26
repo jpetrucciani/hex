@@ -10,10 +10,17 @@ let
   deps = import ./hex/hex/deps.nix { inherit pkgs; };
   test =
     let
-      heval = "${hex.hex}/bin/hex -r -e";
+      heval = "${testHex.hex}/bin/hex -r -e";
       mktemp = "${pkgs.coreutils}/bin/mktemp --suffix=.yaml";
       kubernetesVersion = hex.kubernetesValidation.defaultVersion;
-      kubeconformSchemaLocation = hex.kubernetesValidation.schemaLocation;
+      # Fetch strict schemas once so parallel tests never race on HTTP downloads.
+      schemas = pkgs.fetchgit {
+        url = "https://github.com/yannh/kubernetes-json-schema.git";
+        rev = hex.kubernetesValidation.schemaRevision;
+        sparseCheckout = [ "v${kubernetesVersion}-standalone-strict" "v1.34.0-standalone-strict" ];
+        hash = "sha256-9rnYOTA0E3LUWCTeE6l4ezpNThIKFRN2alUr6vy6wgo=";
+      };
+      testHex = import ./hex (params // { schemaRoot = schemas; });
       num_docs = num: ''[ "$num_docs" -ne ${toString num} ] && echo "not the correct number of docs! expected ${toString num}, but got $num_docs" && exit 1'';
       yq_assert = expression: message: ''
         if ! ${pkgs.yq-go}/bin/yq e -e ${pkgs.lib.escapeShellArg expression} "$rendered" >/dev/null; then
@@ -22,13 +29,10 @@ let
         fi
       '';
       validate_kubernetes = allowMissingSchemas: ''
-        schema_cache="''${KUBECONFORM_CACHE:-''${XDG_CACHE_HOME:-''${HOME:-/tmp}/.cache}/kubeconform}"
-        ${pkgs.coreutils}/bin/mkdir -p "$schema_cache"
         if ! ${pkgs.kubeconform}/bin/kubeconform \
-          -cache "$schema_cache" \
           ${pkgs.lib.optionalString allowMissingSchemas "-ignore-missing-schemas"} \
           -kubernetes-version ${kubernetesVersion} \
-          -schema-location ${pkgs.lib.escapeShellArg kubeconformSchemaLocation} \
+          -schema-location ${pkgs.lib.escapeShellArg testHex.kubernetesValidation.schemaLocation} \
           -strict \
           -summary \
           "$rendered"; then
@@ -71,7 +75,7 @@ let
       envoyGatewayTests = import ./tests/envoy-gateway.nix { inherit deps pkgs yq_assert; };
       opencostTests = import ./tests/opencost.nix { inherit yq_assert; };
       traefikTests = import ./tests/traefik.nix { inherit yq_assert; };
-      cliValidationTests = import ./tests/cli-validation.nix { inherit hex pkgs; };
+      cliValidationTests = import ./tests/cli-validation.nix { inherit pkgs; hex = testHex; };
       workloadTests = import ./tests/workloads.nix { inherit yq_assert; };
       testSuites = testCase:
         testCase.suites or
