@@ -536,6 +536,7 @@ let
         { name = "external-secrets-v0-18-0"; spec = "hex.k8s.external-secrets.version.v0-18-0 {}"; check = num_docs 40; }
         { name = "mimir"; spec = "hex.k8s.grafana.mimir.version.latest {}"; check = num_docs 81; }
         { name = "mimir-v5-8-1"; spec = "hex.k8s.grafana.mimir.version.v5-8-1 {}"; check = num_docs 66; }
+        { name = "tempo-v1-61-3"; spec = "hex.k8s.grafana.tempo.version.v1-61-3 {}"; check = num_docs 20; }
         {
           name = "tempo";
           spec = ''hex.k8s.grafana.tempo.version.latest {

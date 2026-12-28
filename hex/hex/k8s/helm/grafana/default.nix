@@ -544,7 +544,9 @@ let
           _chart_url { inherit version; name = defaults.chart_name; };
     };
     values_url = "https://github.com/grafana-community/helm-charts/blob/main/charts/tempo-distributed/values.yaml";
-    version = hex.k8s._.versionMap { inherit chart; versionFile = ./tempo.json; };
+    version =
+      hex.k8s._.versionMap { inherit chart; versionFile = ./tempo-old.json; }
+      // hex.k8s._.versionMap { inherit chart; versionFile = ./tempo.json; };
   };
   oncall = rec {
     defaults = {
