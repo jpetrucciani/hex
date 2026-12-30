@@ -1,5 +1,25 @@
 [
   {
+    "version": "96.13.1",
+    "date": "2026-12-29T19:12:14.969100497Z",
+    "sha256": "1p2pyqjcd38jbyyypp9dvbfwh6lafr0zkyip6dzzknljj4c8rc8f"
+  },
+  {
+    "version": "96.13.0",
+    "date": "2026-12-29T16:40:33.230897714Z",
+    "sha256": "0z2qi1sw5kwbhqiri3skxv1w5x01i7scr41pnwb0w55idwjv1lph"
+  },
+  {
+    "version": "96.12.0",
+    "date": "2026-12-29T16:34:08.956483385Z",
+    "sha256": "1d1da3bv8jbi68mkm1qh2502az6v3ggy4sd4yvxj47f7x63m0xbv"
+  },
+  {
+    "version": "96.11.2",
+    "date": "2026-12-29T09:30:31.478863492Z",
+    "sha256": "0vrkjns2mzmn9h2mqgvvbqwym8qy07g03v5c1j4bik1jnz69crxd"
+  },
+  {
     "version": "96.11.1",
     "date": "2026-12-28T08:20:54.943952023Z",
     "sha256": "1dki9w79zslqbhla7k3hlm85h7z3qwy9vm70rjz42wc2r4vddz99"
