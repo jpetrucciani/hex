@@ -1572,9 +1572,25 @@ function resolveSvcMeta(rowMeta, inlineMeta) {
   };
 }
 
+function readChartVersions(file) {
+  return JSON.parse(fs.readFileSync(file, 'utf8'))
+    .filter((entry) => entry && entry.version)
+    .map((entry) => ({
+      version: entry.version,
+      date: entry.date || null,
+      sha256: entry.sha256 || null,
+      attr: toVersionAttr(entry.version),
+    }));
+}
+
 function buildChartData(meta) {
   const chartMeta = meta.charts || {};
-  const jsonFiles = walkFiles(helmRoot, (abs) => abs.endsWith('.json'));
+  // Mirror merged versionMaps in the Nix wrappers. Only primary files define chart paths.
+  const legacyFiles = new Map([
+    [path.join(helmRoot, 'grafana', 'tempo.json'), path.join(helmRoot, 'grafana', 'tempo-old.json')],
+  ]);
+  const secondaryFiles = new Set(legacyFiles.values());
+  const jsonFiles = walkFiles(helmRoot, (abs) => abs.endsWith('.json') && !secondaryFiles.has(abs));
   const byDir = new Map();
   const moduleSourceCache = new Map();
 
@@ -1589,17 +1605,19 @@ function buildChartData(meta) {
   const rows = [];
   for (const file of jsonFiles) {
     const dir = path.dirname(file);
-    const versionsRaw = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const versionEntries = versionsRaw
-      .filter((entry) => entry && entry.version)
-      .map((entry) => ({
-        version: entry.version,
-        date: entry.date || null,
-        sha256: entry.sha256 || null,
-        attr: toVersionAttr(entry.version),
-      }))
-      .sort(compareVersionEntriesDesc);
-    const latestEntry = versionEntries[0] || null;
+    const primary = readChartVersions(file);
+    const legacyFile = legacyFiles.get(file);
+    let versionEntries = primary;
+    if (legacyFile) {
+      // Nix's right-hand map wins for both duplicate pins and latest.
+      const pins = new Map();
+      for (const entry of [...readChartVersions(legacyFile), ...primary]) {
+        pins.set(entry.attr, entry);
+      }
+      versionEntries = [...pins.values()];
+    }
+    versionEntries.sort(compareVersionEntriesDesc);
+    const latestEntry = legacyFile ? primary[0] : versionEntries[0];
     const relFromHelm = toPosix(path.relative(helmRoot, file));
     const relFromRepo = relRepo(file);
     const jsonBase = path.basename(file, '.json');
