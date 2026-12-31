@@ -557,7 +557,7 @@ let
           check = num_docs 30;
         }
         { name = "coroot-node-agent"; spec = ''hex.k8s.coroot.node-agent.version.latest {}''; check = num_docs 1; }
-        { name = "open-webui"; spec = "hex.k8s.open-webui.version.latest {}"; check = num_docs 14; }
+        { name = "open-webui"; spec = "hex.k8s.open-webui.version.latest {}"; check = num_docs 10; }
         { name = "cert-manager-v1-20-5"; spec = "hex.k8s.cert-manager.version.vv1-20-5 {}"; check = num_docs 46; }
         { name = "cert-manager"; spec = "hex.k8s.cert-manager.version.latest {}"; check = num_docs 44; }
         { name = "argocd"; spec = "hex.k8s.argocd.version.latest {}"; check = num_docs 53; }
