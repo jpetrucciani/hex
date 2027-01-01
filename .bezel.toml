@@ -1,0 +1,35 @@
+[env]
+kind = "flake"
+# Track shell and CLI definitions. Cached hexcast embeds a snapshot of k8s,
+# so run the test package from the checkout to pick up module changes.
+inputs = [
+  "flake.nix",
+  "flake.lock",
+  "default.nix",
+  "hex/default.nix",
+  ".oxfmtrc.json",
+  "hex/hex/deps.nix",
+  "hex/hex/hex.nix",
+  "hex/hex/spell.nix",
+]
+
+[checks]
+fmt = { cmd = "nixpkgs-fmt --check .", group = "fmt", retry = false, paths = ["**/*.nix", "flake.lock", ".bezel.toml"] }
+statix = { cmd = "statix check", group = "lint", retry = false, paths = ["**/*.nix", "flake.lock", ".bezel.toml"] }
+deadnix = { cmd = "deadnix -f -_ -l .", group = "lint", retry = false, paths = ["**/*.nix", "flake.lock", ".bezel.toml"] }
+
+[checks.test]
+cmd = "nix run .#test -- --suite fast -j 4"
+group = "test"
+retry = false
+paths = ["*.nix", "flake.lock", ".oxfmtrc.json", "hex/**", "tests/**", ".bezel.toml"]
+
+[checks.docs]
+cmd = "bun scripts/generate-docs.mjs"
+group = "docs"
+retry = false
+paths = ["docs/**", "scripts/generate-docs.mjs", "hex/hex/k8s/**", "package.json", "bun.lockb", "flake.nix", "flake.lock", ".bezel.toml"]
+
+[risk]
+high = ["hex/default.nix", "hex/hex/hex.nix"]
+generated = ["hex/hex/k8s/helm/*/*.json"]
