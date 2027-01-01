@@ -1,5 +1,50 @@
 [
   {
+    "version": "97.3.1",
+    "date": "2026-12-31T15:36:34.726202471Z",
+    "sha256": "158bqj6qxfm4bvapjfmnwnsrf4rmjpv4hf2ks6k91il1zs8irfkc"
+  },
+  {
+    "version": "97.3.0",
+    "date": "2026-12-31T15:26:57.101882372Z",
+    "sha256": "0mp1fb37zdgbz65i62kqgnj3ai0kgdw88nmmf6p7qvw6rbzyk33n"
+  },
+  {
+    "version": "97.2.0",
+    "date": "2026-12-31T15:12:15.100794085Z",
+    "sha256": "03jiidi7srdj5cq2gzhl8y04m270qywim1hl8m70s94nmql7hxpc"
+  },
+  {
+    "version": "97.1.0",
+    "date": "2026-12-31T15:06:15.957026998Z",
+    "sha256": "0kcpa5pax6xyq6d95y0sb5w6cccyzh40lz1m9l4wi6fbnvh7k81f"
+  },
+  {
+    "version": "97.0.3",
+    "date": "2026-12-31T15:00:23.451990946Z",
+    "sha256": "0pw1b64kha6g5zsrxlrwkyhy0gczr6pkf2z1ykq6kqn676kjbya2"
+  },
+  {
+    "version": "97.0.2",
+    "date": "2026-12-31T14:55:06.360383159Z",
+    "sha256": "0brnfjggxi1dhn23mm25hdlhf1kp48ks5n7mvxdbz77z5992xv96"
+  },
+  {
+    "version": "97.0.1",
+    "date": "2026-12-31T14:48:19.638610705Z",
+    "sha256": "1c4j1ga97p871pai2fmh3hsprkpc3fvdxppsp9kpdimv81c91ydw"
+  },
+  {
+    "version": "97.0.0",
+    "date": "2026-12-31T14:40:38.508305645Z",
+    "sha256": "1ixz0mvakyxgd0w57qcfii0ra0v0amwl8z6m32kplhi8615x9j40"
+  },
+  {
+    "version": "96.14.2",
+    "date": "2026-12-31T14:27:07.127876597Z",
+    "sha256": "0i37l532xwc0wcppf7m34z1sqcy6c0zh2bk7bq4dkmylbj3nm8jp"
+  },
+  {
     "version": "96.14.1",
     "date": "2026-12-31T03:44:55.109651729Z",
     "sha256": "08brdwx5jkprgll89qyvkzbkdk3fmqqxzqwkjgzvbd2ghf6vipx0"
