@@ -36,7 +36,7 @@ This module contains the helm chart for the [GitLab Kubernetes Executor](https:/
 
 ### [grafana/](./grafana/)
 
-This module contains helm charts under the [grafana](https://grafana.com/) observability umbrella. This includes things like [loki](https://github.com/grafana/loki), [mimir](https://github.com/grafana/mimir), and [oncall](https://github.com/grafana/oncall).
+This module contains helm charts under the [grafana](https://grafana.com/) observability umbrella. This includes things like [loki](https://github.com/grafana/loki), [mimir](https://github.com/grafana/mimir), and [oncall](https://github.com/grafana-cold-storage/oncall).
 
 ### [jupyterhub/](./jupyterhub/)
 
